@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Course;
+use App\Models\Task;
 use Illuminate\Support\Facades\Route;
 
 // Route::view('/', 'welcome')->name('home');
@@ -35,5 +36,9 @@ Route::get('/schedule', function () {
 });
 
 Route::get('/tasks', function () {
-    return view('tasks', ['title' => 'Organize Your Tasks']);
+    return view('tasks', ['title' => 'Organize Your Tasks', 'tasks' => Task::all()]);
+});
+
+Route::get('/tasks/{task:title}', function (Task $task) {
+    return view('tasks_detail', ['title' => 'Detail Task', 'task' => $task]);
 });

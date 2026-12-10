@@ -5,7 +5,7 @@
     <article class="bg-cobalt-blue text-on-primary rounded-lg p-5 flex flex-col justify-between gap-4">
         <header class="flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
-            <span class="font-label text-label-sm whitespace-nowrap shrink-0">{{ $post ['classcode'] }}</span>
+            <span class="font-label text-label-sm whitespace-nowrap shrink-0">{{ $post ['code'] }}</span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/25 text-on-primary font-label text-label-sm tabular-nums whitespace-nowrap">
                 <i data-lucide="clock" class="w-3.5 h-3.5 stroke-[1.5]"></i>
                 {{ $post['start_time'] }} - {{ $post['end_time'] }}
