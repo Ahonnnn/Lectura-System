@@ -29,8 +29,8 @@
   </div>
 
   <!-- Sidebar Drawer (Mobile Slide-in & Desktop Fixed Column) -->
-  <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-         class="fixed inset-y-0 left-0 z-50 w-[240px] flex flex-col justify-between min-h-screen bg-surface border-r border-neutral-border p-5 transition-transform duration-200 ease-out lg:static lg:translate-x-0">
+<aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+         class="fixed inset-y-0 left-0 z-50 w-[240px] flex flex-col justify-between h-screen bg-surface border-r border-neutral-border p-5 transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:translate-x-0">
     
     <div class="flex flex-col gap-8">
       <!-- Brand Logo & Tombol Tutup Mobile -->
@@ -58,7 +58,7 @@
       </nav>
     </div>
 
-    <!-- User Profile Widget -->
+    <!-- User Profile Widget (Selalu menempel di bawah layar) -->
     <div class="flex flex-col gap-3 pt-4 border-t border-neutral-border">
       <div class="flex items-center gap-3 px-2 py-1">
         <img src="{{ auth()->user()->avatar ?? 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' }}" 
@@ -66,7 +66,6 @@
              class="w-9 h-9 rounded-full object-cover border border-neutral-border shrink-0">
         <div class="flex flex-col min-w-0">
           <span class="font-label text-label-lg text-on-surface truncate">{{ auth()->user()->name ?? 'Phiong' }}</span>
-          {{-- <span class="font-label text-label-sm text-text-muted truncate">Informatics • Sem 5</span> --}}
         </div>
       </div>
     </div>
