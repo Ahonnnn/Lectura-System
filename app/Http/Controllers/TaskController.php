@@ -42,12 +42,15 @@ class TaskController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'due_date' => ['required', 'date'],
             'due_time' => ['nullable', 'date_format:H:i'],
+            'task_type' => ['required', 'in:individu,kelompok'],
             'notes' => ['nullable', 'string'],
+            'wa_reminder' => ['boolean'],
         ]);
 
         Task::create([
             ...$validated,
             'user_id' => Auth::id(),
+            'wa_reminder' => $request->boolean('wa_reminder'),
             'is_completed' => false,
         ]);
 

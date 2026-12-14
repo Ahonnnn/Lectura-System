@@ -17,15 +17,17 @@ class Task extends Model
         'title',
         'due_date',
         'due_time',
-        'type',
+        'task_type',
+        'notes',
+        'wa_reminder',
         'is_completed',
-        'notes'
     ];
 
     protected function casts(): array
     {
         return [
             'due_date' => 'date',
+            'wa_reminder' => 'boolean',
             'is_completed' => 'boolean',
         ];
     }

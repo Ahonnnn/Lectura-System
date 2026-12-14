@@ -25,7 +25,7 @@
     <x-sidebar />
     
     <main class="min-w-0 p-5 lg:p-8 flex flex-col gap-6">
-      <x-header>{{ $title }}</x-header>
+      {{-- <x-header>{{ $title }}</x-header> --}}
       {{ $slot }}
     </main>
   </div>

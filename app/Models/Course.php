@@ -10,7 +10,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Course extends Model
 {
     use HasFactory;
-    protected $fillable = ['user_id', 'code', 'title', 'slug', 'lecturer', 'room', 'day_of_week', 'start_time', 'end_time', 'color_variant', 'category_badge'];
+    protected $fillable = [
+        'user_id',
+        'code',
+        'slug',
+        'title',
+        'lecturer',
+        'room',
+        'day_of_week',
+        'start_time',
+        'end_time',
+        'color_theme',
+        'wa_reminder_minutes',
+        'notes',
+    ];
 
     public function user(): BelongsTo
     {

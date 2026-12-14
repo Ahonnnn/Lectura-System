@@ -14,13 +14,14 @@ return new class extends Migration
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('course_id')->nullable()->constrained()->nullOnDelete(); // Opsional jika tugas umum
+            $table->foreignId('course_id')->nullable()->constrained()->nullOnDelete();
             $table->string('title');
             $table->date('due_date');
             $table->time('due_time')->nullable();
-            $table->enum('type', ['task', 'reminder'])->default('task'); // Membedakan tab Tasks dan Reminders
-            $table->boolean('is_completed')->default(false);
+            $table->string('task_type', 20)->default('individu');
             $table->text('notes')->nullable();
+            $table->boolean('wa_reminder')->default(true);
+            $table->boolean('is_completed')->default(false);
             $table->timestamps();
         });
     }
