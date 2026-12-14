@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Task extends Model
 {
-
     use HasFactory;
 
     protected $fillable = [
@@ -19,18 +18,17 @@ class Task extends Model
         'due_time',
         'task_type',
         'notes',
+        'attachment_path',
+        'attachment_name',
         'wa_reminder',
         'is_completed',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'due_date' => 'date',
-            'wa_reminder' => 'boolean',
-            'is_completed' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'due_date' => 'date',
+        'wa_reminder' => 'boolean',
+        'is_completed' => 'boolean',
+    ];
 
     public function user(): BelongsTo
     {

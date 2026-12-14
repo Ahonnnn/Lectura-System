@@ -20,6 +20,8 @@ return new class extends Migration
             $table->time('due_time')->nullable();
             $table->string('task_type', 20)->default('individu');
             $table->text('notes')->nullable();
+            $table->string('attachment_path')->nullable();
+            $table->string('attachment_name')->nullable();
             $table->boolean('wa_reminder')->default(true);
             $table->boolean('is_completed')->default(false);
             $table->timestamps();

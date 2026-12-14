@@ -39,4 +39,9 @@ class Course extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    public function overrides(): HasMany
+    {
+        return $this->hasMany(ScheduleOverride::class);
+    }
 }

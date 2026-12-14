@@ -20,11 +20,11 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="h-full bg-canvas text-on-surface font-body antialiased overflow-x-hidden">
-  <div class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)]">
+<body class="min-h-full bg-canvas text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
     <x-sidebar />
     
-    <main class="min-w-0 p-5 lg:p-8 flex flex-col gap-6">
+    <main class="flex-1 w-full min-w-0 p-5 lg:p-8 flex flex-col gap-6">
       {{-- <x-header>{{ $title }}</x-header> --}}
       {{ $slot }}
     </main>

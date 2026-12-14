@@ -48,6 +48,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
     Route::patch('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
     Route::patch('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
+    Route::get('/tasks/{task}/attachment', [TaskController::class, 'downloadAttachment'])->name('tasks.attachment');
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
 
     // Schedule & Courses
@@ -56,6 +57,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/schedule/{course:slug}', [ScheduleController::class, 'show'])->name('schedule.show');
     Route::patch('/schedule/{course}', [ScheduleController::class, 'update'])->name('schedule.update');
     Route::delete('/schedule/{course}', [ScheduleController::class, 'destroy'])->name('schedule.destroy');
+
+    // Geser Jadwal (1 Minggu / Permanen)
+    Route::post('/schedule/{course}/reschedule', [ScheduleController::class, 'reschedule'])->name('schedule.reschedule');
+    Route::delete('/schedule/overrides/{override}', [ScheduleController::class, 'destroyOverride'])->name('schedule.overrides.destroy');
 });
 
 
